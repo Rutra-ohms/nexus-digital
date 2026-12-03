@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus Digital Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: institucional de fintech de dados, sóbrio, seguro, preciso.
+   IDEA: a fachada de vidro de um edifício corporativo da Faria Lima ao anoitecer — transparência literal.
+   PICTURE: skyline de torres de vidro desenhado em SVG, janelas acesas, céu do fim de tarde.
+   COLOUR and TYPE: azul-marinho profundo, branco, um turquesa de dados como acento; Manrope 800 + Inter.
+   LAYOUT: hero de tela cheia com skyline, faixa de indicadores, seções brancas com grade de 12 colunas. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a111c);--soft:light-dark(#f3f6fa,#101a28);--ink:light-dark(#0b1626,#e8eef6);--mute:light-dark(#566275,#9aa8bb);--line:light-dark(#dfe5ee,#1f2b3c);
+--navy:#08172e;--navy2:#0f2747;--teal:#14b8a6;--teal2:light-dark(#0d8f82,#2dd4bf);--blue:#3b82f6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px;letter-spacing:-.01em}
+p{max-width:66ch;margin:0 0 1em}
+a{color:var(--teal2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.soft{background:var(--soft)}
+.kicker{color:var(--teal2);font-weight:600;font-size:15px;margin-bottom:10px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute)}
+.disc{background:#050d1a;color:#b8c4d4;font-size:13px;text-align:center;padding:7px 16px}
+.disc b{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
+.logo span{font:800 19px Manrope,sans-serif;letter-spacing:.06em}.logo small{display:block;font:500 11px Inter,sans-serif;color:#8fa3bf;letter-spacing:.02em}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:#c5d1e0;text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 11px;min-height:44px;display:flex;align-items:center;border-radius:6px}
+nav a:hover{color:#fff}
+nav a[aria-current]{color:#fff;box-shadow:inset 0 -2px 0 var(--teal)}
+.cta{background:var(--teal);color:#04201d;font-weight:700;border-radius:8px;padding:10px 16px;text-decoration:none;font-size:14.5px;min-height:44px;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+section[data-v]{display:none}section[data-v].on{display:block}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;isolation:isolate}
+.hero .sky{position:absolute;inset:0;z-index:-1}
+.hero .sky svg{width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,16,32,.92) 0%,rgba(6,16,32,.72) 42%,rgba(6,16,32,.1) 75%)}
+.hero .in{padding-block:clamp(72px,11vw,150px) clamp(64px,9vw,120px)}
+.hero.sub .in{padding-block:clamp(56px,7vw,96px)}
+.hero h1{max-width:16ch;color:#fff}.hero .lead{color:#c5d1e0;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:8px;font:700 15.5px Inter,sans-serif;border:0;cursor:pointer;text-decoration:none;background:var(--teal);color:#04201d}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.btn.dark{background:var(--navy2);color:#fff}
+.kpis{background:var(--navy2);color:#fff;border-top:1px solid rgba(255,255,255,.08)}
+.kpis .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kpis div div{padding:26px 22px;border-left:1px solid rgba(255,255,255,.1)}
+.kpis strong{display:block;font:800 clamp(30px,3.6vw,40px) Manrope,sans-serif;white-space:nowrap}
+.kpis span{color:#9fb0c6;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:26px}
+.soft .card{background:var(--bg)}
+.card p{color:var(--mute);margin:0}
+.ico{width:44px;height:44px;border-radius:10px;background:color-mix(in srgb,var(--teal) 14%,transparent);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:22px;height:22px;stroke:var(--teal2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
+.head p{margin:0}
+.sect{display:flex;flex-wrap:wrap;gap:10px}
+.sect span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500;font-size:15px}
+.org{display:grid;gap:14px}
+.node{border:1px solid var(--line);border-radius:12px;padding:22px 24px;background:var(--bg);position:relative}
+.node small{display:block;font-weight:600;font-size:13px;color:var(--teal2);margin-bottom:4px}
+.node p{margin:0;color:var(--mute)}
+.node.main{background:var(--navy);color:#fff;border-color:var(--navy)}.node.main p{color:#c5d1e0}.node.main small{color:var(--teal)}
+.conn{height:22px;width:2px;background:var(--line);margin:-6px auto}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 24px}
+.pills button{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sheet{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding:18px 24px;background:var(--soft);border-bottom:1px solid var(--line)}
+.risk{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,#ef4444 14%,transparent);color:light-dark(#b42318,#fca5a5)}
+.risk.m{background:color-mix(in srgb,#f59e0b 16%,transparent);color:light-dark(#9a5b00,#fcd34d)}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:16px 24px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:0}
+th{font-weight:600;width:28%;color:var(--mute)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vs>div{padding:26px}.vs>div+div{border-left:1px solid var(--line);background:var(--soft)}
+.vs ul{margin:0;padding-left:18px;color:var(--mute)}.vs li{margin:6px 0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;padding:0 0 26px 62px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 16px Manrope,sans-serif}
+ol.steps li::after{content:"";position:absolute;left:19px;top:44px;bottom:6px;width:2px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+ol.steps span{color:var(--mute)}
+form{display:grid;gap:16px}
+label{font-weight:600;display:grid;gap:6px;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.ok{border-left:4px solid var(--teal);background:var(--soft);padding:14px 18px;border-radius:8px;margin-top:16px}
+.note{font-size:13.5px;color:var(--mute)}
+.bar{margin:18px 0}.bar div{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.bar b{font:800 18px Manrope,sans-serif;white-space:nowrap}
+.bar span{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar span i{display:block;height:100%;background:linear-gradient(90deg,var(--navy2),var(--teal))}
+.tl{border-left:2px solid var(--line);padding-left:24px;display:grid;gap:22px}
+.tl div{position:relative}.tl div::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--bg)}
+.tl b{display:block;font-family:Manrope,sans-serif}.tl p{margin:0;color:var(--mute)}
+dl{margin:0;display:grid;gap:0}dl div{padding:16px 0;border-bottom:1px solid var(--line)}dt{font-weight:700;font-family:Manrope,sans-serif}dd{margin:4px 0 0;color:var(--mute)}
+.q{background:var(--navy);color:#fff;border-radius:14px;padding:30px}
+.q .note{color:#9fb0c6}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;min-height:48px;padding:12px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font:500 15.5px Inter,sans-serif;cursor:pointer}
+.opt.right{border-color:var(--teal);background:rgba(20,184,166,.15)}.opt.wrong{border-color:#ef4444;background:rgba(239,68,68,.12)}
+footer{background:#050d1a;color:#8fa3bf;font-size:14px;padding:48px 0}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+footer b{color:#fff}footer a{color:#c5d1e0;text-decoration:none;display:block;padding:4px 0}
+@media(max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(6,16,32,.88),rgba(6,16,32,.7))}.vs>div+div{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){th,td{display:block;width:auto;padding:4px 20px;border:0}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}th{padding-top:8px}nav a{font-size:13.5px;padding:8px 8px}.cta{display:none}}
+@media(prefers-reduced-motion:no-preference){.lit{animation:blink 7s ease-in-out infinite}@keyframes blink{50%{opacity:.25}}}
+</style>
+</head>
+<body>
+<div class="disc"><b>Empresa fictícia.</b> Site criado para estudo de caso acadêmico (Avaliação 3). Nenhum dado é coletado.</div>
+<header><div class="wrap top">
+<a class="logo" href="#inicio"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 30 9.5v15L17 32 4 24.5v-15Z" fill="none" stroke="#14b8a6" stroke-width="2.2"/><circle cx="17" cy="17" r="3.2" fill="#14b8a6"/><path d="M17 17 4 9.5M17 17l13-7.5M17 17v15" stroke="#14b8a6" stroke-width="1.4" opacity=".6"/></svg><div><span>NEXUS</span><small>Digital Solutions</small></div></a>
+<nav id="nav"><a href="#inicio">Início</a><a href="#quem-somos">Quem somos</a><a href="#governanca">Governança</a><a href="#algoritmos">Como decidimos</a><a href="#auditoria">Auditoria</a><a href="#aprenda">Aprenda</a></nav>
+<a class="cta" href="#contestar">Contestar decisão</a>
+</div></header>
+
+<main>
+<section data-v="inicio">
+<div class="hero"><div class="sky" data-seed="7"></div><div class="wrap in">
+<div class="kicker">Inteligência artificial para decisões corporativas</div>
+<h1>Dados que decidem. Critérios que você entende.</h1>
+<p class="lead">Bancos, hospitais, seguradoras, universidades e varejistas usam a Nexus para decidir melhor. Agora, cada pessoa afetada por uma dessas decisões também sabe como ela foi tomada.</p>
+<div class="btns"><a class="btn" href="#algoritmos">Como nossos algoritmos decidem</a><a class="btn ghost" href="#governanca">Nova governança</a></div>
+</div></div>
+<div class="kpis"><div class="wrap">
+<div><strong>12</strong><span>países com operação</span></div>
+<div><strong>+240%</strong><span>de crescimento em seis anos</span></div>
+<div><strong>5</strong><span>setores atendidos</span></div>
+<div><strong>4</strong><span>pilares de transparência</span></div>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="head"><div><div class="kicker">Política de Transparência Algorítmica · 2029</div><h2>Quatro compromissos com quem é afetado pelas nossas decisões</h2></div></div>
+<div class="grid" id="pil"></div>
+</div></div>
+<div class="band soft"><div class="wrap two">
+<div><div class="kicker">Onde atuamos</div><h2>Tecnologia presente em decisões que mudam vidas</h2><p class="lead">Por isso, o padrão de transparência é o mesmo em todos os setores e em todos os países.</p></div>
+<div><div class="sect"><span>Bancos e crédito</span><span>Hospitais</span><span>Seguradoras</span><span>Universidades</span><span>Varejo</span></div>
+<div class="btns"><a class="btn dark" href="#quem-somos">Conheça a Nexus</a></div></div>
+</div></div>
+</section>
+
+<section data-v="quem-somos">
+<div class="hero sub"><div class="sky" data-seed="21"></div><div class="wrap in"><div class="kicker">Quem somos</div><h1>Crescemos rápido. Agora crescemos com clareza.</h1></div></div>
+<div class="band"><div class="wrap two">
+<div><p class="lead">A Nexus Digital Solutions desenvolve inteligência artificial para apoiar decisões corporativas: concessão de crédito, análise de risco, seleção de fornecedores, recrutamento e prevenção a fraudes.</p>
+<p>Em 2029, uma associação de consumidores, um hospital parceiro e a Autoridade Nacional de Proteção de Dados nos fizeram a mesma pergunta: como vocês decidem? Estávamos dentro da lei, mas não sabíamos responder em linguagem simples, e ninguém na empresa era dono do risco algorítmico. Nossa nova governança nasce dessa resposta.</p></div>
+<div class="grid" style="grid-template-columns:minmax(0,1fr)">
+<div class="card"><h3>Missão</h3><p>Apoiar decisões com tecnologia que as pessoas afetadas conseguem entender e questionar.</p></div>
+<div class="card"><h3>Visão</h3><p>Ser referência em inteligência artificial que faz o conhecimento circular, em vez de concentrá-lo.</p></div>
+<div class="card"><h3>Valores</h3><p>Transparência como regra e sigilo só onde for necessário. A pessoa antes do processo. Responsabilidade com dono definido.</p></div>
+</div>
+</div></div>
+</section>
+
+<section data-v="governanca">
+<div class="hero sub"><div class="sky" data-seed="33"></div><div class="wrap in"><div class="kicker">Governança</div><h1>Cada decisão tem um responsável</h1><p class="lead">Quem decide, quem executa, quem orienta, quem apoia e quem fiscaliza.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="org">
+<div class="node main"><small>Quem decide</small><h3>Conselho de Diretores</h3><p>Aprova a política de transparência algorítmica e o orçamento. Nenhum sistema de alto risco é lançado sem parecer favorável do Comitê.</p></div>
+<div class="conn"></div>
+<div class="grid">
+<div class="node"><small>Quem executa</small><h3>Comitê de Ética e Transparência Algorítmica</h3><p>Avalia o impacto de cada sistema antes do lançamento, coordena as revisões humanas e acompanha a auditoria. Tem membros externos independentes.</p></div>
+<div class="node"><small>Quem orienta</small><h3>Encarregado de Dados (DPO)</h3><p>Assessora o Conselho e é o canal com os titulares e com a ANPD. Orienta com independência, sem poder de decisão.</p></div>
+</div>
+<div class="conn"></div>
+<div class="grid">
+<div class="node"><small>Quem apoia</small><h3>Parceiros</h3><p>Associações de consumidores, auditoria independente e universidades.</p></div>
+<div class="node"><small>Quem fiscaliza</small><h3>Órgãos públicos</h3><p>ANPD e Procon no Brasil e as autoridades de proteção de dados e de IA dos países onde atuamos.</p></div>
+</div>
+</div>
+</div></div>
+<div class="band soft"><div class="wrap two">
+<div><div class="kicker">Conformidade</div><h2>O padrão mais exigente, em todos os países</h2></div>
+<div><p>No Brasil, a LGPD garante o direito de pedir a revisão de decisões tomadas só com base em tratamento automatizado (art. 20). Na União Europeia, o Regulamento de Inteligência Artificial classifica como de alto risco, entre outros, os sistemas de avaliação de crédito, de recrutamento e de triagem de pacientes em emergências.</p><p>Aplicamos o padrão mais exigente nos 12 países onde operamos.</p></div>
+</div></div>
+</section>
+
+<section data-v="algoritmos">
+<div class="hero sub"><div class="sky" data-seed="48"></div><div class="wrap in"><div class="kicker">Transparência algorítmica</div><h1>Como nossos algoritmos decidem</h1><p class="lead">Escolha um produto e veja, em linguagem simples, o que ele faz, quais dados usa e quem dá a palavra final.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="pills" id="ptabs"></div>
+<div id="ficha"></div>
+</div></div>
+<div class="band soft"><div class="wrap">
+<div class="head"><div><div class="kicker">Transparência com responsabilidade</div><h2>O que é público e o que fica sob sigilo</h2></div><p class="lead">Cada público recebe o nível de informação de que precisa.</p></div>
+<div class="vs">
+<div><h3>Aberto para você</h3><ul><li>Finalidade de cada sistema</li><li>Dados considerados e dados proibidos</li><li>Peso relativo dos principais critérios</li><li>Quem revisa e como contestar</li></ul></div>
+<div><h3>Só para o auditor independente, sob sigilo</h3><ul><li>Código-fonte</li><li>Pesos exatos do modelo</li><li>Dados de treinamento</li></ul><p class="note" style="margin-top:12px">Assim evitamos manipulação do sistema e protegemos o segredo comercial, sem abrir mão da verificação externa.</p></div>
+</div>
+</div></div>
+</section>
+
+<section data-v="contestar">
+<div class="hero sub"><div class="sky" data-seed="57"></div><div class="wrap in"><div class="kicker">Revisão humana</div><h1>Contestar uma decisão</h1><p class="lead">Se uma decisão tomada com apoio dos nossos sistemas afetou você, uma pessoa revisa o seu caso.</p></div></div>
+<div class="band"><div class="wrap two">
+<ol class="steps">
+<li><h3>Peça a explicação</h3><span>Você recebe, em linguagem simples, os critérios que pesaram na decisão.</span></li>
+<li><h3>Registre a contestação</h3><span>Diga o que considera errado e anexe o que quiser.</span></li>
+<li><h3>Uma pessoa revisa</h3><span>Um analista do Comitê, que não participou da decisão original, reavalia o caso.</span></li>
+<li><h3>Receba a resposta</h3><span>Compromisso Nexus: resposta fundamentada em até 15 dias.</span></li>
+</ol>
+<div class="card">
+<h3>Formulário de contestação</h3>
+<form id="f">
+<label>Serviço que tomou a decisão<select id="fs" required><option value="">Selecione</option><option>Crédito</option><option>Saúde</option><option>Recrutamento</option><option>Prevenção a fraudes</option></select></label>
+<label>O que você quer contestar?<textarea id="ft" rows="4" required placeholder="Ex.: meu crédito foi negado e não entendi o motivo."></textarea></label>
+<button class="btn" type="submit">Enviar contestação</button>
+<p class="note" style="margin:0">Simulação para fins acadêmicos. Nenhum dado é enviado.</p>
+</form>
+<div id="fok" class="ok" hidden></div>
+</div>
+</div></div>
+</section>
+
+<section data-v="auditoria">
+<div class="hero sub"><div class="sky" data-seed="64"></div><div class="wrap in"><div class="kicker">Auditoria independente</div><h1>Auditados a cada semestre</h1><p class="lead">Especialistas externos analisam nossos modelos em busca de vieses. Publicamos o resumo e as metas.</p></div></div>
+<div class="band"><div class="wrap two">
+<div><h2>Metas até abril de 2030</h2><div id="metas"></div><p class="note">Metas ilustrativas do estudo de caso, não resultados medidos.</p></div>
+<div><h2>Calendário</h2><div class="tl">
+<div><b>Maio de 2029</b><p>Política aprovada pelo Conselho e Comitê instalado.</p></div>
+<div><b>Julho de 2029</b><p>Fichas em linguagem simples publicadas para os quatro produtos.</p></div>
+<div><b>Outubro de 2029</b><p>Primeira auditoria independente semestral.</p></div>
+<div><b>Abril de 2030</b><p>Segunda auditoria e primeiro relatório anual de transparência.</p></div>
+</div></div>
+</div></div>
+</section>
+
+<section data-v="aprenda">
+<div class="hero sub"><div class="sky" data-seed="80"></div><div class="wrap in"><div class="kicker">Letramento digital</div><h1>Quem entende pode questionar</h1><p class="lead">Oficinas gratuitas, com universidades e associações, levadas ao público pelos bancos, hospitais e escolas que usam nossos sistemas.</p></div></div>
+<div class="band"><div class="wrap two">
+<div><h2>Glossário</h2><dl id="glos"></dl></div>
+<div class="q" id="quiz"></div>
+</div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<div><b>NEXUS Digital Solutions</b><p style="margin-top:8px">Empresa fictícia. Site criado para estudo de caso acadêmico (Avaliação 3). Não representa nenhuma empresa real.</p></div>
+<div><b>Transparência</b><a href="#governanca">Governança</a><a href="#algoritmos">Como decidimos</a><a href="#auditoria">Auditoria</a></div>
+<div><b>Seus direitos</b><a href="#contestar">Contestar uma decisão</a><a href="#aprenda">Aprenda</a></div>
+<div><p>Visual montado com apoio do Claude (IA). Conteúdo e decisões do grupo.</p></div>
+</div></footer>
+
+<script>
+{
+// skyline de torres de vidro
+const sky=(seed)=>{let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;
+const W=1440,H=640,id='k'+seed;let back='',front='',lit='';
+const tower=(x,w,h,layer)=>{const y=H-h;const g=layer?`${id}gf`:`${id}gb`;let t=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${g})"/>`;
+const fl=layer?14:11,cols=Math.max(3,Math.round(w/(layer?18:14)));
+t+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}${layer?'pf':'pb'})"/>`;
+for(let c=1;c<cols;c++)t+=`<line x1="${x+c*w/cols}" y1="${y}" x2="${x+c*w/cols}" y2="${H}" stroke="#9fc2e8" stroke-opacity="${layer?.10:.06}"/>`;
+t+=`<rect x="${x}" y="${y}" width="${Math.max(2,w*.12)}" height="${h}" fill="#cfe4ff" opacity="${layer?.10:.05}"/>`;
+const n=Math.round(h*w/(layer?900:1400));for(let i=0;i<n;i++){if(r()>.55)continue;const cx=x+Math.floor(r()*cols)*w/cols+2,cy=y+8+Math.floor(r()*(h/fl))*fl;
+lit+=`<rect ${r()>.8?'class="lit"':''} x="${cx.toFixed(1)}" y="${cy}" width="${(w/cols-4).toFixed(1)}" height="${fl-6}" fill="${r()>.3?'#ffd9a0':'#e9f3ff'}" opacity="${layer?.55:.3}" style="animation-delay:${(r()*7).toFixed(1)}s"/>`}
+return t};
+let x=-20;while(x<W){const w=60+r()*80,h=220+r()*300;back+=tower(x,w,h,0);x+=w+6+r()*18}
+x=-40;while(x<W){const w=90+r()*120,h=r()>.7?380+r()*170:150+r()*200;if(x>W*.38||r()>.6){front+=tower(x,w,h,1);
+if(r()>.6)front+=`<path d="M${x} ${H-h} L${x+w} ${H-h-26} V${H-h} Z" fill="#132c4d"/>`;
+if(r()>.75)front+=`<rect x="${x+w/2-1}" y="${H-h-38}" width="2" height="38" fill="#6a86a8"/><circle cx="${x+w/2}" cy="${H-h-40}" r="2.5" fill="#ff5b5b"/>`}
+x+=w+10+r()*30}
+return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+<linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061024"/><stop offset=".55" stop-color="#14325a"/><stop offset=".82" stop-color="#5b5a7a"/><stop offset="1" stop-color="#c98a5e"/></linearGradient>
+<linearGradient id="${id}gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3a60"/><stop offset="1" stop-color="#0c1d36"/></linearGradient>
+<linearGradient id="${id}gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20456f"/><stop offset=".5" stop-color="#0f2646"/><stop offset="1" stop-color="#081830"/></linearGradient>
+<pattern id="${id}pb" width="14" height="11" patternUnits="userSpaceOnUse"><path d="M0 10.5H14" stroke="#7fa6d4" stroke-opacity=".08"/></pattern>
+<pattern id="${id}pf" width="18" height="14" patternUnits="userSpaceOnUse"><path d="M0 13.5H18" stroke="#8fb4e0" stroke-opacity=".13"/></pattern>
+<linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a5e" stop-opacity="0"/><stop offset="1" stop-color="#e0a070" stop-opacity=".28"/></linearGradient>
+<linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#061024" stop-opacity="0"/><stop offset="1" stop-color="#061024" stop-opacity=".85"/></linearGradient>
+</defs><rect width="${W}" height="${H}" fill="url(#${id}s)"/><circle cx="${W*.78}" cy="${H*.8}" r="120" fill="#ffb27a" opacity=".18"/>
+<g opacity=".85">${back}</g><rect y="${H*.55}" width="${W}" height="${H*.45}" fill="url(#${id}h)"/>${front}${lit}<rect width="${W}" height="${H}" fill="url(#${id}f)"/></svg>`};
+document.querySelectorAll('.sky').forEach(el=>el.innerHTML=sky(+el.dataset.seed));
+
+const I={doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',book:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>'};
+const PL=[['doc','Critérios em linguagem simples','Toda decisão automatizada vem com uma explicação que qualquer pessoa entende.'],['shield','Auditoria independente','A cada semestre, auditores externos procuram vieses nos nossos modelos.'],['user','Revisão humana','Você pode contestar, e uma pessoa da nossa equipe revisa a decisão.'],['book','Letramento digital','Oficinas gratuitas, com parceiros, para que mais gente saiba questionar.']];
+document.getElementById('pil').innerHTML=PL.map(p=>`<div class="card"><div class="ico"><svg viewBox="0 0 24 24">${I[p[0]]}</svg></div><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+
+const P=[
+{n:'Crédito',m:0,faz:'Estima a chance de um empréstimo ser pago e sugere aprovar, negar ou ajustar o valor.',usa:'Renda declarada, histórico de pagamentos, dívidas em aberto, tempo de relacionamento com o banco.',nunca:'Raça, religião, orientação sexual, endereço como critério isolado, dados de saúde.',fim:'O banco decide. Toda negativa pode ser contestada e revista por uma pessoa.'},
+{n:'Saúde',m:0,faz:'Organiza a fila de atendimento sugerindo prioridades a partir de sinais clínicos.',usa:'Sinais vitais, sintomas relatados, classificação de risco feita na triagem.',nunca:'Plano de saúde, renda, convênio ou qualquer dado não clínico.',fim:'Sempre um profissional de saúde. A IA apoia, nunca decide sozinha.'},
+{n:'Recrutamento',m:0,faz:'Organiza candidaturas conforme os requisitos da vaga definidos pela empresa.',usa:'Formação, experiência, competências exigidas na vaga.',nunca:'Foto, idade, gênero, estado civil, endereço, nome da escola como filtro.',fim:'A equipe de recrutamento da empresa contratante. Nenhum candidato é eliminado só pela IA.'},
+{n:'Prevenção a fraudes',m:1,faz:'Sinaliza transações fora do padrão para análise.',usa:'Valor, horário, local e frequência das transações.',nunca:'Características pessoais sem relação com a transação.',fim:'Um analista confirma antes de qualquer bloqueio definitivo.'}];
+const pt=document.getElementById('ptabs'),fi=document.getElementById('ficha');
+pt.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${p.n}</button>`).join('');
+const show=i=>{const p=P[i];pt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+fi.innerHTML=`<div class="sheet"><div class="hd"><h3 style="margin:0">Ficha do sistema · ${p.n}</h3><span class="risk${p.m?' m':''}">${p.m?'Risco moderado':'Alto risco'}</span></div><table><tr><th>O que faz</th><td>${p.faz}</td></tr><tr><th>Dados que usa</th><td>${p.usa}</td></tr><tr><th>Dados que nunca usa</th><td>${p.nunca}</td></tr><tr><th>Quem dá a palavra final</th><td>${p.fim}</td></tr></table></div>`};
+pt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0);
+
+const M=[['Decisões entregues com explicação em linguagem simples',100],['Contestações respondidas em até 15 dias',95],['Vieses apontados pela auditoria com plano de correção',100],['Clientes parceiros com oficina de letramento',50]];
+document.getElementById('metas').innerHTML=M.map(m=>`<div class="bar"><div>${m[0]}<b>${m[1]}%</b></div><span><i style="width:${m[1]}%"></i></span></div>`).join('');
+
+const G=[['Algoritmo','Sequência de regras que o computador segue para chegar a um resultado.'],['Decisão automatizada','Decisão tomada por um sistema, sem uma pessoa analisando o caso.'],['Viés','Quando o sistema trata grupos de pessoas de forma desigual, muitas vezes porque aprendeu com dados que já eram desiguais.'],['Revisão humana','Direito de pedir que uma pessoa reavalie uma decisão tomada por um sistema.'],['Auditoria independente','Análise feita por especialistas de fora da empresa, sem interesse no resultado.']];
+document.getElementById('glos').innerHTML=G.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('');
+
+const Q=[{q:'Seu crédito foi negado por um sistema automatizado. O que você pode fazer?',o:['Nada, a decisão do sistema é final','Pedir a explicação e a revisão da decisão','Apenas reclamar nas redes sociais'],a:1,e:'A LGPD garante o direito de pedir a revisão de decisões tomadas só com base em tratamento automatizado.'},
+{q:'Quem dá a palavra final na priorização de atendimento em um hospital?',o:['O algoritmo','O plano de saúde','Um profissional de saúde'],a:2,e:'Na saúde, a IA apenas apoia. A decisão é sempre de um profissional.'},
+{q:'Por que o código completo do algoritmo não é público?',o:['Para esconder erros','Para proteger o segredo comercial e evitar manipulação, enquanto um auditor independente o examina','Porque ninguém entenderia'],a:1,e:'Cada público recebe o nível de informação de que precisa: você recebe os critérios; o auditor, o código.'}];
+const qz=document.getElementById('quiz');let qi=0,pts=0;
+const qr=()=>{if(qi>=Q.length){qz.innerHTML=`<p class="note">Resultado</p><h2 style="color:#fff">Você acertou ${pts} de ${Q.length}</h2><p style="color:#c5d1e0">Quem entende pode questionar.</p><button class="btn" type="button" id="qa">Refazer o teste</button>`;return}
+const x=Q[qi];qz.innerHTML=`<p class="note">Teste seu entendimento · ${qi+1} de ${Q.length}</p><h3 style="color:#fff;font-size:21px">${x.q}</h3>${x.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${o}</button>`).join('')}<div id="qe"></div>`};
+qz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='qa'){qi=0;pts=0;qr();return}if(b.id==='qn'){qi++;qr();return}
+if(!b.classList.contains('opt')||qz.querySelector('.right,.wrong'))return;
+const x=Q[qi],i=+b.dataset.i;if(i===x.a)pts++;
+qz.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.i===x.a)o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+document.getElementById('qe').innerHTML=`<p style="color:#c5d1e0;margin-top:12px">${x.e}</p><button class="btn" type="button" id="qn">${qi+1<Q.length?'Próxima':'Ver resultado'}</button>`});
+qr();
+
+const f=document.getElementById('f'),ok=document.getElementById('fok');
+f.addEventListener('submit',e=>{e.preventDefault();ok.hidden=false;ok.textContent=`Simulação: sua contestação sobre ${document.getElementById('fs').value} seria registrada e revisada por uma pessoa em até 15 dias. Nenhum dado foi enviado.`;f.reset()});
+
+const V=[...document.querySelectorAll('section[data-v]')].map(s=>s.dataset.v);
+const route=()=>{const h=location.hash.slice(1),v=V.includes(h)?h:'inicio';
+document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
